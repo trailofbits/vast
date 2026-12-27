@@ -47,9 +47,11 @@ jobs:
         run: cmake --preset ci
 
       - name: Install dependencies
+        env:
+          LLVM_VERSION: ${{ matrix.llvm-version }}
         run: |
-          pip3 install clang-tools cpp-linter
-          clang-tools -i ${{ matrix.llvm-version }}
+          pip3 install clang-tools==2.1.1 cpp-linter
+          clang-tools install clang-format clang-tidy --version "$LLVM_VERSION" --directory /usr/local/bin
 
       - name: Run C++ Linters
         uses: xlauko/cpp-linter-action@latest
